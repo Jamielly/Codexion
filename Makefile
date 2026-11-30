@@ -20,8 +20,11 @@ SRC_DIR = src
 INC_DIR = include
 OBJ_DIR = obj
 
-SRCS = $(SRC_DIR)/main.c \
-		#aqui eu coloco o restente das pastas.
+NAMES   = main init time routine dongles \
+          scheduler_fifo scheduler_edf monitor utils
+
+SRCS    = $(NAMES:%=$(SRC_DIR)/%.c)
+OBJS    = $(NAMES:%=$(OBJ_DIR)/%.o)
 
 OBJS = $(SRCS:$(SRC_DIR)%.c=$(OBJ_DIR)%.o)
 
