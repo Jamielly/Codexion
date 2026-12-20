@@ -6,7 +6,7 @@
 /*   By: jamsilva <jamsilva@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 21:31:33 by jamsilva          #+#    #+#             */
-/*   Updated: 2026/12/19 22:12:06 by jamsilva         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:29:45 by jamsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,48 @@ typedef struct s_waiter
     long    deadline_ms;
 }   t_waiter;
 
+typedef struct s_dongle
+{
+    int     id;
+    bool    in_use;
+    long    available_at_ms;
+    pthread_mutex_t    mutex;
+    pthread_cond_t      cond;
+    t_waiter    *queue;
+    int     queue_len;
+}   t_dongle;
+
+typedef struct s_coder
+{
+    int     id;
+    pthread_t   thread;
+    int     compiles_done;
+    long last_complie_ms;
+    pthread_mutex_t meal_mutex;
+    t_dongle    *left;
+    t_dongle    *right;
+    t_sim       *sim;
+}   t_coder;
+
+struct s_sim
+{
+    int num_coders;
+    long    time_to_burnout;
+    long    time_to_compile;
+    long    time_to_debug;
+    long    time_to_refactor;
+    int     compiles_requised;
+    long    dongle_cooldown;
+    t_sched sched;
+    long    start_time_ms;
+    bool    stop;
+    pthread_mutex_t stop_mutex;
+    pthread_mutex_t log_mutex;
+    t_dongle        *dongles;
+    t_coder         *coders;
+};
+
+#endif
 
 struct s_ typedef 
 t_sched(enum t_sched)
@@ -58,5 +100,3 @@ start_time_ms - e a flag de parada (stop)
 mutexes globais de simulação - alocados dentro da struct, NUNCA como variaveis globais - log_mutex p/ garantir que nenhuma linha de log saia intercalada e stop_mutex/state_mutex.
 os arrays t_dongle *dongles e t_coder *coders.
 
-
-#endif
