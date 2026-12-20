@@ -15,7 +15,6 @@
 
 # include <pthread.h>
 # include <stdbool.h>
-# include <stdint.h>
 
 typedef struct s_sim    t_sim;
 
