@@ -3,18 +3,18 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jamielly-reis <jamielly-reis@student.42    +#+  +:+       +#+         #
+#    By: jamsilva <jamsilva@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/11/29 20:18:19 by jamielly-re       #+#    #+#              #
-#    Updated: 2026/11/29 20:53:42 by jamielly-re      ###   ########.fr        #
+#    Created: 2026/12/19 21:26:47 by jamsilva          #+#    #+#              #
+#    Updated: 2026/12/19 21:29:12 by jamsilva         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = codexion
 
-CC = cc
-FLAGS = -Wall -Wextra -Werror -pthread -I$(INC_DIR)
-RM = rm -rf
+CC    = cc
+CFLAGS = -Wall -Wextra -Werror -pthread -I$(INC_DIR)
+RM    = rm -rf
 
 SRC_DIR = src
 INC_DIR = include
@@ -26,9 +26,6 @@ NAMES   = main init time routine dongles \
 SRCS    = $(NAMES:%=$(SRC_DIR)/%.c)
 OBJS    = $(NAMES:%=$(OBJ_DIR)/%.o)
 
-OBJS = $(SRCS:$(SRC_DIR)%.c=$(OBJ_DIR)%.o)
-
-# deixando frufru
 GREEN = \033[0;32m
 YELLOW = \033[0;33m
 RESET = \033[0m
@@ -38,10 +35,10 @@ all: $(NAME)
 # linkando o binario executavel
 $(NAME): $(OBJS)
 	@$(CC)	$(CFLAGS) $(OBJS) -o $(NAME)
-	@echo "$(GREEN)[OK] Executáveç $(NAME) compilado com sucesso!$(RESET)"
+	@echo "$(GREEN)[OK] Executável $(NAME) compilado com sucesso!$(RESET)"
 # Aqui compila os arquivos objetos
 
-$(OBJ_DIR)%.o: $(SRC_DIR)%.c $(INC_DIR)codexion.h Makefile
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(INC_DIR)/codexion.h Makefile
 		@mkdir -p $(OBJ_DIR)
 		@$(CC) $(CFLAGS) -c $< -o $@
 
